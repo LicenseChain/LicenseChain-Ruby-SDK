@@ -140,6 +140,24 @@ rescue => e
 end
 ```
 
+### Device Activation
+
+Products set to explicit activation require the device to activate before verification succeeds. Store the returned `activationToken`; deactivation needs it.
+
+```ruby
+licenses = client.licenses
+
+# Activate this device (hardware ID defaults to this machine when omitted)
+activation = licenses.activate('LICENSE-KEY-HERE', nil, 'Office laptop')
+puts "Activation token: #{activation[:activationToken]}"
+
+# Verify as usual once the device is activated
+licenses.validate('LICENSE-KEY-HERE')
+
+# Release the device, for example before moving to a new machine
+licenses.deactivate('LICENSE-KEY-HERE', activation[:activationToken])
+```
+
 ### Webhook Integration
 
 ```ruby

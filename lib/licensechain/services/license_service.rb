@@ -57,6 +57,26 @@ module LicenseChain
         @client.post('/licenses/verify', body)
       end
 
+
+      # Bind this device with POST /licenses/activate.
+      # Retrying the same key and device returns the same activationToken.
+      def activate(license_key, hwuid = nil, label = nil)
+        Utils.validate_not_empty(license_key, 'license_key')
+        body = { key: license_key }
+        body[:hwuid] = hwuid.to_s.strip != '' ? hwuid.to_s.strip : Utils.default_hwuid
+        body[:label] = label.to_s.strip if label.to_s.strip != ''
+        @client.post('/licenses/activate', body)
+      end
+
+      # Release a device activated by activate, using its activationToken.
+      def deactivate(license_key, activation_token, hwuid = nil)
+        Utils.validate_not_empty(license_key, 'license_key')
+        Utils.validate_not_empty(activation_token, 'activation_token')
+        body = { key: license_key, activationToken: activation_token }
+        body[:hwuid] = hwuid.to_s.strip if hwuid.to_s.strip != ''
+        @client.post('/licenses/deactivate', body)
+      end
+
       def list_user_licenses(user_id, page = 1, limit = 10)
         Utils.validate_not_empty(user_id, 'user_id')
         page, limit = Utils.validate_pagination(page, limit)
