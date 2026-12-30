@@ -2,7 +2,7 @@
 
 Gem::Specification.new do |spec|
   spec.name          = "licensechain_ruby_sdk"
-  spec.version       = "1.0.3"
+  spec.version       = "1.0.4"
   spec.authors       = ["LicenseChain Team"]
   spec.email         = ["support@licensechain.app"]
 
